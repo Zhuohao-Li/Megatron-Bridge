@@ -75,6 +75,16 @@ Available Recipes:
         - qwen3_vl_3b_active_30b_moe_finetune_config: MoE 30B model with expert parallelism
 """
 
+from megatron.bridge.models.qwen_vl.modelling_qwen3_vl.text_model import Qwen3VLTextRotaryEmbedding
+
+_original_forward = Qwen3VLTextRotaryEmbedding.forward
+
+def _patched_forward(self, *args, packed_seq_params=None, **kwargs):
+    return _original_forward(self, *args, **kwargs)
+
+Qwen3VLTextRotaryEmbedding.forward = _patched_forward
+
+
 import argparse
 import logging
 import os
